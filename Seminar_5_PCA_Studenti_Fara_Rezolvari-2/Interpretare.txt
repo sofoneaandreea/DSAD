@@ -1,0 +1,9 @@
+CERINTA 10 - Interpretarea rezultatelor:
+1. Varianta explicata:
+   - Primele doua componente principale cumuleaza 86.13% din varianta totala (PC1: 66.82%, PC2: 19.31%), oferind o sinteza excelenta a celor 8 indicatori energetici.
+2. Semnificatia componentelor:
+   - PC1 este puternic corelata negativ cu marimea si consumul energetic al companiilor (Cost_energie_mii_lei, Emisii_CO2_t, Consum_gaz_MWh), reprezentand axa consumului si a dimensiunii organizationale.
+   - PC2 este dominata de Eficienta_energetica_pct, Productie_mii_unitati, Energie_regenerabila_pct, reflectand eficienta energetica si structura productiei/mixului de energie regenerabila.
+3. Observatii extreme pe PC1:
+   - Scoruri maxime: Compania_10, Compania_38, Compania_01 (companii cu valori reduse ale consumului si costurilor).
+   - Scoruri minime: Compania_40, Compania_26, Compania_34 (mari consumatori energetici cu emisii si costuri ridicate).
