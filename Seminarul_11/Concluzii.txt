@@ -1,0 +1,15 @@
+﻿Completați răspunsurile la întrebările din ghid.
+
+1. De ce ID nu poate fi tratat ca indicator numeric?
+ID-ul este o variabilă calitativă nominală (etichetă/identificator) și nu reprezintă o măsură cantitativă a comportamentului de consum. Includerea sa în calculul distanțelor euclidiene ar denatura complet structura de proximitate a datelor.
+
+2. Care indicator ar domina distanța dacă nu standardizăm?
+Cheltuieli_lei ar domina puternic distanța euclidiană, deoarece valorile sale sunt de ordinul sutelor/miilor de lei, în timp ce Comenzi_luna are valori reduse (între 1 și 15).
+
+3. Cum se interpretează cele trei grupuri (Ward, k=3)?
+- Cluster 1 (Clienți activi/premium): comenzi frecvente și cheltuieli ridicate.
+- Cluster 2 (Clienți moderați/ocazionali): număr mediu de comenzi și cheltuieli moderate.
+- Cluster 3 (Clienți inactivi/cu valoare mică): comenzi puține și cheltuieli reduse.
+
+Concluzia economică (5–8 rânduri):
+Analiza cluster ierarhică aplicată pe baza metodei Ward a permis segmentarea clară a clienților în trei profiluri comportamentale distincte. Clusterele identificate separă clienții cu volum și valoare mare a tranzacțiilor de cei ocazionali și cei inactivi. Pentru segmentul cu comenzi și cheltuieli mari, compania poate implementa programe de loialitate de tip VIP, în timp ce pentru clienții moderați sunt indicate oferte promoționale personalizate de up-selling. Pentru clienții cu activitate scăzută, se recomandă campanii de reactivare prin vouchere și reduceri la recurență. Deși pe setul demonstrativ de 15 observații tiparele sunt evidente, extrapolarea la nivel de business necesită validare pe volume mari de date din tranzacții reale.

@@ -1,0 +1,91 @@
+﻿SEMINARUL 11 – ANALIZA DE CLUSTERI CU PYTHON
+Fișă de lucru pentru studenți | Clasificare ierarhică nesupervizată
+
+CONTEXT
+Analizați 15 clienți fictivi, caracterizați prin numărul de comenzi lunare și cheltuielile în lei. Scopul este identificarea unor grupuri omogene fără a cunoaște în prealabil etichetele acestora.
+Fișier de intrare: data_in/clienti.csv. Coloane: ID, Comenzi_luna, Cheltuieli_lei.
+Folosiți main.py pentru aplicație și probleme.py pentru exercițiile individuale. Indicațiile nu reprezintă rezolvarea completă.
+
+CERINȚA 1 – Citirea datelor
+Citiți datele; selectați indicatorii numerici, excluzând ID.
+Indicații: utilizați pd.read_csv(), apoi selectați coloanele Comenzi_luna și Cheltuieli_lei. Convertiți indicatorii în matrice NumPy cu to_numpy(dtype=float). Păstrați ID separat pentru etichetarea graficelor. Verificați shape, valori lipsă și ID-uri duplicate.
+Întrebare: de ce ID nu poate fi tratat ca indicator numeric?
+
+CERINȚA 2 – Analiza descriptivă
+Calculați statisticile descriptive și comentați scările diferite.
+Indicații: aplicați describe() numai indicatorilor. Comparați media, abaterea standard, minimul și maximul. Utilizați to_csv() pentru export.
+Rezultat de predat: descriptive.csv și o explicație scurtă privind influența unităților de măsură asupra distanțelor.
+
+CERINȚA 3 – Standardizarea
+Standardizați indicatorii astfel încât fiecare coloană să aibă media zero și abaterea standard unu (convenția populației, ddof=0).
+Indicații: z = (x - media)/abaterea standard. Folosiți StandardScaler și metoda fit_transform(). Verificați media și abaterea standard pe coloane, folosind axis=0 și np.allclose().
+Rezultat: standardizate.csv, cu ID pe rânduri.
+
+CERINȚA 4 – Matricea distanțelor euclidiene
+Calculați distanțele dintre toate perechile de clienți standardizați. Verificați simetria și diagonala.
+Indicații: formula d(x,y) = sqrt(sum((x_j-y_j)^2)). Funcția pdist() furnizează vectorul compact; squareform() îl convertește în matrice pătrată. Numărul perechilor este n(n-1)/2. Folosiți np.diag(), np.allclose() și transpusa matricei.
+Rezultat: distante.csv, cu ID atât pe rânduri, cât și pe coloane. Interpretați două distanțe la alegere.
+
+CERINȚA 5 – Ierarhia single linkage
+Construiți ierarhia și interpretați joncțiunile.
+Indicații: distanța dintre două grupuri este minimul distanțelor dintre membrii lor. Folosiți linkage() cu method='single' și vectorul compact de distanțe. Matricea de linkage are patru coloane: identificatorii grupurilor reunite, înălțimea joncțiunii și efectivul noului grup. Obiectele inițiale sunt numerotate de la 0, iar grupurile noi încep de la n.
+Verificați că sunt n-1 joncțiuni și explicați prima joncțiune.
+
+CERINȚA 6 – Complete și average linkage
+Construiți două ierarhii alternative.
+Indicații: complete utilizează maximul distanțelor dintre perechi; average utilizează media tuturor distanțelor dintre perechi. Apelați linkage() cu method='complete' și method='average', folosind același vector compact ca la cerința 5.
+Comparați înălțimile și ordinea joncțiunilor. De ce pot apărea diferențe?
+
+CERINȚA 7 – Metoda Ward
+Construiți ierarhia Ward pentru coordonatele standardizate.
+Indicații: Ward alege reunirea care minimizează creșterea sumei pătratelor abaterilor față de centrele grupurilor. Pentru implementare folosiți linkage() cu method='ward' și matricea de coordonate standardizate, nu matricea pătrată a distanțelor.
+Salvați ierarhiile celor patru metode în fișiere CSV (ierarhie_single.csv etc.).
+
+CERINȚA 8 – Dendrogramele
+Reprezentați grafic toate cele patru ierarhii.
+Indicații: dendrogram() primește matricea de linkage și parametrul labels pentru ID-uri. Folosiți plt.subplots(), ax.set(), fig.tight_layout() și fig.savefig(). Închideți figura după salvare cu plt.close().
+Explicați ce reprezintă axele, ramurile și înălțimea joncțiunilor. Comparați graficele.
+Rezultat: patru imagini PNG.
+
+CERINȚA 9 – Partițiile în 2, 3 și 4 clusteri
+Obțineți trei partiții pentru Ward.
+Indicații: utilizați cut_tree() cu n_clusters egal cu 2, 3, respectiv 4. Rezultatul este o matrice cu o coloană; ravel() o transformă în vector. Verificați numărul etichetelor distincte cu np.unique(). Identificatorii clusterilor sunt convenționali, nu ranguri.
+Rezultat: partitii.csv cu coloanele ID, Ward_2, Ward_3, Ward_4.
+
+CERINȚA 10 – Compararea soluțiilor
+Evaluați fiecare metodă pentru k=2, 3, 4 prin indicele Silhouette și argumentați alegerea.
+Indicații: s(i) = (b(i)-a(i))/max(a(i),b(i)); a este distanța medie în clusterul propriu, b cea mai mică distanță medie către alt cluster. Folosiți silhouette_score() cu matricea standardizată și etichetele obținute prin cut_tree(). Parcurgeți cele patru metode și cele trei valori k; păstrați rezultatele într-un DataFrame.
+Rezultat: comparatie.csv. Un scor mai mare indică, în general, o separare mai bună, dar interpretați și utilitatea economică. Nu alegeți k doar pe baza unui grafic.
+
+CERINȚA 11 – Profilurile clusterilor
+Calculați efectivele și profilurile pentru Ward cu 3 grupuri.
+Indicații: adăugați etichetele în tabelul original. Utilizați groupby(), mean() și size(). Calculați mediile în unitățile originale, nu pe valorile standardizate.
+Rezultat: profiluri.csv și clienti_clusterizati.csv. Denumiți grupurile în funcție de profil, nu de numărul etichetei.
+
+CERINȚA 12 – Vizualizare și interpretare economică
+Reprezentați clienții în planul celor doi indicatori, colorați în funcție de cluster.
+Indicații: folosiți ax.scatter() separat pentru fiecare grup, ax.annotate() pentru ID-uri și ax.legend(). Axele trebuie să indice mărimile originale și unitățile. Salvați figura în clusteri.png.
+Formulați o concluzie de 5–8 rânduri: ce diferențiază grupurile, cum ar putea fi utilizate în marketing și ce limite au datele sintetice și numărul redus de observații?
+
+PROBLEME INDIVIDUALE
+
+Problema 1 – Distanța euclidiană
+Calculați distanța dintre A=(1,2) și B=(4,6).
+Indicație: scădeți coordonatele corespunzătoare, ridicați diferențele la pătrat, adunați și extrageți radicalul. Verificați în Python cu np.linalg.norm().
+
+Problema 2 – Criterii de agregare
+Calculați distanțele single, complete și average între A={0,2} și B={5,8}.
+Indicație: construiți tabelul distanțelor absolute dintre fiecare element din A și fiecare element din B. Calculați minimul, maximul și media tuturor perechilor, nu distanța dintre centre. În Python folosiți np.abs(), min(), max(), mean().
+
+Problema 3 – Construirea unei ierarhii
+Pentru obiectele 0,1,4,10,12, construiți ierarhia single. Câte joncțiuni sunt? Care este partiția după două joncțiuni?
+Indicație: începeți cu mulțimi singleton; alegeți perechea cu distanța minimă, reuniți-o și actualizați distanțele single către celelalte grupuri. Repetați. Pentru verificare, convertiți vectorul în matrice cu reshape(-1,1) și folosiți linkage() și cut_tree().
+
+Problema 4 – Centrul unui grup
+Calculați centrul grupului {(2,100),(4,300),(6,500)}.
+Indicație: centrul este vectorul mediilor pe fiecare coordonată. Utilizați np.mean(..., axis=0). Interpretați centrul în unitățile inițiale.
+
+DE PREZENTAT LA FINAL
+Scripturile completate, fișierele CSV și graficele generate, răspunsurile la probleme și concluziile economice. Rezolvările numerice nu sunt incluse.
+
+Legătura cu Cursul 11: matricea distanțelor, ierarhia, joncțiunile, partițiile și dendrograma. Standardizarea, criteriile concrete de linkage, Ward și Silhouette sunt extensii practice ale seminarului.

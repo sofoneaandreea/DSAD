@@ -1,0 +1,22 @@
+Seminarul 7 – Interpretarea rezultatelor (completați după rezolvare)
+
+1. Ce variabile sunt asociate predominant cu F1 înainte de rotație?
+Înainte de rotație, variabilele V1, V2 și V3 au încărcări factoriale mai mari pe factorul F1 (0.80, 0.75, 0.70), dar au valori semnificative și pe F2 (0.30 - 0.40).
+
+2. Ce variabile sunt asociate predominant cu F2 înainte de rotație?
+Variabilele V4, V5 și V6 au încărcări predominante pe factorul F2 (0.80, 0.75, 0.70), prezentând de asemenea încărcări secundare non-neglijabile pe F1.
+
+3. Cum s-au modificat încărcările după rotația Varimax?
+După rotația Varimax (unghi optim ~ -10.63 grade), încărcările s-au polarizat: valorile mari au crescut și mai mult (aproape de 0.85), iar valorile mici s-au apropiat de 0 (sub 0.15), realizând o structură factorială simplă.
+
+4. A crescut criteriul Varimax? Ce înseamnă acest lucru?
+Da, criteriul Varimax a crescut de la 0.3344 la valoarea maximă de 0.4566. Această creștere arată maximizarea varianței pătratelor încărcărilor, indicând o separare optimă a variabilelor pe factori.
+
+5. S-a păstrat suma pătratelor încărcărilor? De ce?
+Da, suma totală a pătratelor încărcărilor (comunalitatea totală = 4.145) s-a păstrat exact deoarece rotația Varimax este o transformare ortogonală (matricea de rotație satisface R.T @ R = I), conservând distanțele și varianța totală în spațiul factorial.
+
+6. Ce avantaj aduce rotația pentru interpretarea factorilor?
+Rotația Varimax aduce avantajul clarității și robusteții interpretării: fiecare variabilă devine puternic asociată cu un singur factor și aproape neutră față de celălalt, facilitând atribuirea unui sens economic clar fiecărei componente fără a pierde din informația totală.
+
+Scrieți un comentariu final de 5–8 propoziții:
+Analiza factorială inițială a furnizat o soluție în care variabilele aveau încărcări complexe pe ambii factori, îngreunând o interpretare curată. Aplicarea rotației ortogonale Varimax a identificat un unghi optim care maximizează dispersia încărcărilor. În urma rotației, grupul de variabile V1, V2, V3 s-a asociat clar cu Factorul 1, în timp ce V4, V5, V6 descriu preponderent Factorul 2. Varianța totală a rămas neschimbată, confirmând proprietatea fundamentală de conservare a informației specifice transformărilor ortogonale. Structura factorială simplă obținută permite denumirea directă și intuitivă a celor doi factori în contextul fenomenului studiat.
